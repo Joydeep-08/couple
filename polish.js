@@ -47,6 +47,25 @@ document.head.insertAdjacentHTML("beforeend",`
 .ink.on{opacity:1;filter:none}
 #pen{position:absolute;width:26px;height:26px;pointer-events:none;transition:left .07s linear,top .12s;display:none}
 @media(max-width:380px){#letter-body{font-size:21px!important}}
+.who-btn{padding:14px 18px;border:1px solid #d99aad;border-radius:12px;background:#fffdfb;box-shadow:none}
+.who-btn.empty{animation:whoGlow 2.2s ease-in-out infinite}
+.who-main{font:italic 600 18px 'Playfair Display',serif}
+.who-main small{font:400 11.5px 'Inter',sans-serif}
+.who-panel{border:1px solid #ecc3cf;border-radius:12px;padding:8px 16px 16px;box-shadow:0 18px 36px -18px #5a0a1e66}
+.who-group{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:600;margin:10px 0 7px}
+.who-group:after{content:"";flex:1;height:1px;background:#f3d3da}
+.who-opt{display:block;text-align:center;padding:11px 8px;border:1px solid #f0cdd6;border-radius:8px;background:transparent;box-shadow:none;font:600 14px 'Playfair Display',serif}
+.who-opt:hover{background:#fdeef0;border-color:#d99aad}
+.who-opt[aria-pressed="true"]{background:#7d1730;border-color:#7d1730;color:#fff}
+
+/* ---- paper tape labels ---- */
+.tag{position:absolute;padding:3px 14px 5px;font:600 17px/1.1 'Caveat',cursive;color:#5a2a3a;background:#ead7b7d9;white-space:nowrap;pointer-events:none;
+ clip-path:polygon(0 8%,5% 0,95% 6%,100% 0,97% 50%,100% 94%,94% 100%,6% 93%,0 100%,3% 50%)}
+.tag-top{top:42px;right:8px;transform:rotate(5deg)}
+.tag-sign{align-self:flex-start;position:relative;margin:4px 0 -28px;background:#d5ded0;transform:rotate(-3deg)}
+#step-letter>div>div:first-child{padding-bottom:38px}
+#step-letter>div>div:first-child:after{content:attr(data-cap);position:absolute;left:0;right:0;bottom:8px;text-align:center;font:600 20px 'Caveat',cursive;color:#7d1730}
+#letter-name{overflow-wrap:anywhere}
 </style>`);
 
 /* ---------- custom dropdown (drives your hidden <select>) ---------- */
@@ -55,18 +74,18 @@ if(sel){
  sel.style.display="none";
  const who=el("div","who"),btn=el("button","who-btn empty"),panel=el("div","who-panel");
  btn.type="button";btn.setAttribute("aria-expanded","false");
- const ico=el("span","who-ico","🎁"),main=el("span","who-main","Who is this for?"),sub=el("small","","Tap to choose. The whole surprise changes.");
- main.append(sub);btn.append(ico,main,el("span","who-arrow"));
+ const main=el("span","who-main","Who is this for?"),sub=el("small","","Tap to choose. The whole surprise changes.");
+ main.append(sub);btn.append(main,el("span","who-arrow"));
  const toggle=open=>{who.classList.toggle("open",open);btn.setAttribute("aria-expanded",open)};
  let group,grid;
  Object.values(PEOPLE).forEach(p=>{
   if(group!==p.group){group=p.group;grid=el("div","who-grid");panel.append(el("div","who-group",group),grid)}
   const o=el("button","who-opt");o.type="button";o.setAttribute("aria-pressed","false");
-  o.append(el("span","",p.icon),el("span","",p.label));
+  o.textContent=p.label;
   o.onclick=()=>{
    sel.value=p.label;sel.onchange();
    panel.querySelectorAll(".who-opt").forEach(x=>x.setAttribute("aria-pressed",x===o));
-   ico.textContent=p.icon;main.firstChild.textContent=p.label;sub.textContent="Tap to change";
+   main.firstChild.textContent=p.label;sub.textContent="Tap to change";
    btn.classList.remove("empty");$("intake-err").style.display="none";toggle(false);btn.focus();
   };
   grid.append(o);
@@ -76,6 +95,21 @@ if(sel){
  who.addEventListener("keydown",e=>{if(e.key==="Escape"){toggle(false);btn.focus()}});
  who.append(btn,panel);sel.before(who);
 }
+
+/* ---------- no emojis on the page (the sender's own text is left alone) ---------- */
+const emoji=/[\u{1F000}-\u{1FAFF}\u2728\u2764\uFE0F]/gu;
+const walk=document.createTreeWalker($("frame"),NodeFilter.SHOW_TEXT);
+for(let n;(n=walk.nextNode());){
+ if(!n.parentElement.closest("textarea,script,#letter-body"))n.nodeValue=n.nodeValue.replace(emoji,"");
+}
+document.title=document.title.replace(emoji,"").trim();
+
+/* ---------- letter labels ---------- */
+const paper=document.querySelector("#step-letter>div>div:last-child");
+const topTag=paper.firstElementChild;
+topTag.removeAttribute("style");topTag.className="tag tag-top";topTag.textContent="read slowly";
+$("letter-sender").parentElement.after(el("span","tag tag-sign","saved for 2027"));
+const photoCard=document.querySelector("#step-letter>div>div:first-child");
 
 /* ---------- handwriting ---------- */
 let run=0;
@@ -143,6 +177,7 @@ window.goTo=id=>{
  }
  $("frame").classList.toggle("on-letter",id==="step-letter");
  $("frame").classList.toggle("on-intake",id==="step-intake");
+ if(id==="step-letter")photoCard.dataset.cap={gf:"my favourite face",bf:"my favourite human",ffriend:"partner in gossip",mfriend:"certified menace",mother:"home",father:"my quiet hero",sister:"built-in best friend",brother:"resident troublemaker"}[curKey]||"us";
  go(id);
 };
 if($("step-intake").style.display!=="none")$("frame").classList.add("on-intake");
