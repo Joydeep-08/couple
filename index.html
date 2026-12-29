@@ -279,6 +279,13 @@ Happy Girlfriend's Day, my love. You're stuck with me forever now. 💕</textare
         <button class="btn btn-sm" onclick="copyLink()">Copy</button>
       </div>
       <div id="copy-msg" style="display:none;color:#4a8a5c;font-size:11px;margin-top:8px">Copied!</div>
+      <div id="qr-box" style="display:none;margin-top:18px;width:100%">
+        <canvas id="qr-canvas" width="900" height="1100" role="img" aria-label="QR code for your link" style="width:100%;max-width:260px;height:auto;border-radius:22px;box-shadow:0 14px 30px -14px rgba(90,10,30,.55)"></canvas>
+        <div style="display:flex;gap:8px;justify-content:center;margin-top:12px">
+          <button class="btn btn-sm" onclick="saveQR()">Save QR</button>
+          <button class="btn btn-sm" id="qr-share" style="display:none" onclick="shareQR()">Share QR</button>
+        </div>
+      </div>
       <button class="btn-ghost" style="margin-top:20px" onclick="goTo('step-notifications')">Preview it</button>
     </section>
 
@@ -1281,5 +1288,48 @@ function renderViewer(recipient, sender, message, photos){
 <script src="people.js"></script>
 <script src="newyear.js"></script>
 <script src="polish.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+/* ---------- QR for the paid link ---------- */
+(function(){
+  const sec=document.getElementById('step-linkout'), cv=document.getElementById('qr-canvas'), box=document.getElementById('qr-box');
+  const INK='#7d1730', DEEP='#3a0f1a', PINK='#f6c9d6', PAPER='#fff8fa';
+  function rr(c,x,y,w,h,r,fill){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();c.fillStyle=fill;c.fill();}
+  function heart(c,x,y,s,fill){c.beginPath();c.moveTo(x,y+s*.42);c.bezierCurveTo(x-s*.75,y-s*.05,x-s*.4,y-s*.62,x,y-s*.2);c.bezierCurveTo(x+s*.4,y-s*.62,x+s*.75,y-s*.05,x,y+s*.42);c.fillStyle=fill;c.fill();}
+  async function draw(link){
+    try{await document.fonts.load('700 80px "Dancing Script"');}catch(e){}
+    const q=qrcode(0,'H');q.addData(link);q.make();
+    const c=cv.getContext('2d'), n=q.getModuleCount();
+    rr(c,0,0,900,1100,60,INK);
+    for(let y=45;y<1100;y+=105)for(let x=45+(y%2)*50;x<900;x+=110)heart(c,x,y,22,'rgba(255,255,255,.08)');
+    rr(c,60,180,780,780,56,PAPER);
+    c.textAlign='center';c.fillStyle=PINK;
+    c.font='700 82px "Dancing Script",cursive';c.fillText('a little surprise',450,125);
+    c.font='600 44px "Dancing Script",cursive';c.fillText('scan to open it',450,1040);
+    const m=Math.floor(660/n), o=(900-m*n)/2, top=180+(780-m*n)/2;
+    const eye=(r,k)=>(r<7&&(k<7||k>=n-7))||(r>=n-7&&k<7);
+    const mid=n/2, hole=n*.11;
+    for(let r=0;r<n;r++)for(let k=0;k<n;k++){
+      if(!q.isDark(r,k)||eye(r,k)||(Math.abs(r+.5-mid)<hole&&Math.abs(k+.5-mid)<hole))continue;
+      c.beginPath();c.arc(o+k*m+m/2,top+r*m+m/2,m*.46,0,7);c.fillStyle=DEEP;c.fill();
+    }
+    [[0,0],[0,n-7],[n-7,0]].forEach(([r,k])=>{
+      const x=o+k*m,y=top+r*m;
+      rr(c,x,y,7*m,7*m,2*m,INK);rr(c,x+m,y+m,5*m,5*m,1.3*m,PAPER);rr(c,x+2*m,y+2*m,3*m,3*m,.9*m,INK);
+    });
+    heart(c,450,top+mid*m,hole*m*2,INK);
+    box.style.display='block';
+    if(navigator.canShare&&navigator.canShare({files:[new File([''],'a.png',{type:'image/png'})]}))document.getElementById('qr-share').style.display='';
+  }
+  const blob=()=>new Promise(r=>cv.toBlob(r,'image/png'));
+  window.saveQR=async()=>{const a=document.createElement('a');a.href=URL.createObjectURL(await blob());a.download='surprise-qr.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
+  window.shareQR=async()=>{try{await navigator.share({files:[new File([await blob()],'surprise-qr.png',{type:'image/png'})]});}catch(e){}};
+  /* redraw whenever the link screen opens (covers both payment flows) */
+  new MutationObserver(()=>{
+    const link=document.getElementById('out-link').value;
+    if(sec.style.display!=='none'&&link&&window.qrcode)draw(link);else box.style.display='none';
+  }).observe(sec,{attributes:true,attributeFilter:['style']});
+})();
+</script>
 </body>
 </html>
