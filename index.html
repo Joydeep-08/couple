@@ -1695,6 +1695,7 @@ function words(){
  txt("#step-gif .font-display",LINE());
 }
 function fill(){
+ $("cert-save")?.remove();
  words();staticPics();
  put($("env-photo"),state.photos[0],"photo");
  populateBoard(state.photos);
@@ -1787,7 +1788,22 @@ window.finalizeSurprise=async order=>{
  }catch(e){console.error(e);$("pay-fail").style.display="block"}
  finally{busy=false;$("pay-btn").disabled=false;$("pay-loading").style.display="none"}
 };
-
+function readyCert(blob){
+ const name="certificate-2027.pdf", file=new File([blob],name,{type:"application/pdf"});
+ let a=$("cert-save");
+ if(!a){
+  a=document.createElement("a");a.id="cert-save";a.className="btn";
+  a.style.cssText="display:block;text-align:center;text-decoration:none";
+  $("agree-cert-btn").after(a);
+ }
+ a.href=URL.createObjectURL(blob);a.download=name;a.textContent="Save certificate";
+ a.onclick=e=>{
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+   e.preventDefault();
+   navigator.share({files:[file]}).catch(err=>console.warn(err));
+  }
+ };
+}
 /* certificate: your original design, words and photo swapped per person */
 const oCert=window.downloadCertificate,oWrap=window.wrapCanvasText;
 window.wrapCanvasText=(ctx,t,...r)=>{
@@ -1808,7 +1824,7 @@ window.downloadCertificate=async()=>{
   const doc=new PDF(o),save=doc.save.bind(doc);
   doc.save=()=>{
    if(m.naturalWidth){const k=200/Math.max(m.naturalWidth,m.naturalHeight),w=m.naturalWidth*k,h=m.naturalHeight*k;doc.addImage(m,"JPEG",500-w/2,900-h/2,w,h)}
-   save("certificate-2027.pdf");
+      readyCert(doc.output("blob"));
   };
   return doc;
  }};
