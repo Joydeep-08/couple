@@ -46,7 +46,7 @@ const CAPS={Love:["My favourite person","My happiness","You + me","For my love",
  Family:["Home","My safe place","Our people","Always","Us in 2027"]};
 const LINE=()=>CUR.end||"In 2027: same us, better days.";
 function words(){
- const done=CUR.done||[], caps=CAPS[CUR.base];
+ const done=CUR.done||[], caps=CAPS[CUR.base]||CAPS.Love;
  qa(".agree-item:not(.agree-final-row)>div:last-child").forEach((e,i)=>e.textContent=done[i]||"Survived 2026");
  txt(".agree-final-row b",(CUR.agree||"I agree to one more year with {n}").replace("{n}",state.sender||"me"));
  qa(".board-caption").forEach((e,i)=>e.textContent=caps[i]);
