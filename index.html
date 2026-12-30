@@ -1788,21 +1788,21 @@ window.finalizeSurprise=async order=>{
  }catch(e){console.error(e);$("pay-fail").style.display="block"}
  finally{busy=false;$("pay-btn").disabled=false;$("pay-loading").style.display="none"}
 };
-function readyCert(blob){
- const name="certificate-2027.pdf", file=new File([blob],name,{type:"application/pdf"});
- let a=$("cert-save");
- if(!a){
-  a=document.createElement("a");a.id="cert-save";a.className="btn";
-  a.style.cssText="display:block;text-align:center;text-decoration:none";
-  $("agree-cert-btn").after(a);
+async function readyCert(blob){
+ const name="certificate-2027.pdf", box=sb.storage.from("photos");
+ const path=`photos/cert-${crypto.randomUUID()}.pdf`;
+ let url;
+ try{
+  const {error}=await box.upload(path,blob,{contentType:"application/pdf"});
+  if(error)throw error;
+  url=box.getPublicUrl(path,{download:name}).data.publicUrl;
+ }catch(e){
+  console.warn("Upload failed, saving locally",e);
+  url=URL.createObjectURL(blob);
  }
- a.href=URL.createObjectURL(blob);a.download=name;a.textContent="Save certificate";
- a.onclick=e=>{
-  if(navigator.canShare&&navigator.canShare({files:[file]})){
-   e.preventDefault();
-   navigator.share({files:[file]}).catch(err=>console.warn(err));
-  }
- };
+ const a=document.createElement("a");
+ a.href=url;a.download=name;
+ document.body.append(a);a.click();a.remove();
 }
 /* certificate: your original design, words and photo swapped per person */
 const oCert=window.downloadCertificate,oWrap=window.wrapCanvasText;
