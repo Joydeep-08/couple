@@ -1756,7 +1756,7 @@ window.openNotification=()=>{
 Object.keys(COUPONS).forEach(k=>delete COUPONS[k]);
 Object.assign(COUPONS,{NAHH:0,NAHH1:1,LOVE:79});
 const RZ=window.Razorpay;
-const brand=o=>new RZ({...o,name:"New Year 2027 Surprise",theme:{color:"#b83b5e"}});
+const brand=function(o){return new RZ({...o,name:"New Year 2027 Surprise",theme:{color:"#b83b5e"}})};
 if(RZ)window.Razorpay=brand;
 
 /* save to the newyear table */
