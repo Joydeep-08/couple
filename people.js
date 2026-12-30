@@ -18,11 +18,10 @@ const PEOPLE={
 const COPY={
  "gf": {
   "done": [
-   "Said “nothing” when it was very much something",
-   "Took 45 mins to get “ready in 5”",
-   "Said “I’m not hungry”, ate my fries",
-   "Sent 14 reels, expected 14 reactions",
-   "Fell asleep mid “are you sleeping?”"
+   "Says “5 minutes” and means a full Netflix season",
+   "Is “not hungry”, then finishes my fries",
+   "“I’m not angry” has never once been true",
+   "Has 400 selfies and still nothing to post"
   ],
   "bags": [
    "“I have nothing to wear”",
@@ -49,18 +48,17 @@ const COPY={
    "“Don’t post this” has been noted.",
    "“I look fat in this” has been rejected."
   ],
-  "agree": "I agree to hear the full story, with all side characters, from {n}",
+  "agree": "I agree to admit {n} was right, at least once before 2030",
   "tape": "had food? ✺ text me when you reach ✺ miss you ✺ ",
   "end": "In 2027: less “hmm”, more video calls, same us.",
   "letter": "Okay, no jokes for one minute.\n\n2026 had bad network, silly fights and a lot of “nothing”. It also had you, so I’d call it a good year.\n\nYou’re the person I want to tell things to first, even the useless ones. In 2027 I want more of your long stories."
  },
  "bf": {
   "done": [
-   "Said “on the way” while still in a towel",
-   "Replied “hmm” to a full paragraph",
-   "Said “last match” four matches ago",
-   "Forgot the date, remembered the IPL score",
-   "Kept wearing the same black t-shirt"
+   "Says “on my way” while still in a towel",
+   "Replies “hmm” to a 14-line message, poetically",
+   "Loses every argument, then calls it a “draw”",
+   "Can find any game update, never the ketchup"
   ],
   "bags": [
    "“just 5 minutes”",
@@ -87,18 +85,17 @@ const COPY={
    "Expressions available: one.",
    "He will say “nice” without looking."
   ],
-  "agree": "I agree to repeat everything twice because {n} was “listening”",
+  "agree": "I agree to actually listen to {n}, not just nod professionally",
   "tape": "left or not? ✺ be honest ✺ reply na ✺ miss you ✺ ",
   "end": "In 2027: faster replies, better photos of me, same us.",
   "letter": "One serious minute, then you can go back to your game.\n\nYou act like nothing affects you, but I notice when you’re tired and still ask about my day. I notice the waiting, the drops home, the “text when you reach”.\n\nIn 2027 you can tell me the hard stuff too. I’m here."
  },
  "ffriend": {
   "done": [
-   "Said “this weekend for sure” and vanished",
-   "Sent a 6 minute voice note, “quick thing”",
-   "Stalked someone’s profile up to 2019",
-   "Asked “what are you wearing?” then wore else",
-   "Said “I’m done with him/them” (again)"
+   "“Ready in 2 mins” is her longest running fiction",
+   "Has nothing to wear, owns a small mall",
+   "Texted the ex “just to check something”",
+   "Saves my worst photos for emergencies"
   ],
   "bags": [
    "“I’m on the way” (on the bed)",
@@ -125,18 +122,17 @@ const COPY={
    "Group photo approval: pending since March.",
    "She checked only herself in this one."
   ],
-  "agree": "I agree to hate whoever {n} hates, no questions asked",
+  "agree": "I agree to ignore {n}’s advice and then cry to {n} about it",
   "tape": "listen na ✺ guess what? ✺ don’t tell anyone ✺ ",
   "end": "In 2027 the Goa plan happens. Or at least the café one.",
   "letter": "Listen, one serious minute.\n\nThis year you heard the same problem from me so many times and never once said “again?”. Okay, once. Fair.\n\nThank you for being the first person I screenshot things to. In 2027 I want good gossip and good things for you."
  },
  "mfriend": {
   "done": [
-   "Said “bro 2 mins” from his bed",
-   "Promised a treat. Treat status: unknown",
-   "Took my charger like it was ancestral",
-   "Said “I studied nothing” then scored more",
-   "Replied to a serious message with a meme"
+   "“Bro I’ll pay you back” since the Stone Age",
+   "Has a startup idea every week, zero by Monday",
+   "Calls it a “diet” between two biryanis",
+   "Says “trust me” right before the disaster"
   ],
   "bags": [
    "“next month for sure, bro”",
@@ -163,18 +159,17 @@ const COPY={
    "Who paid that day? Not him.",
    "Goa: still loading."
   ],
-  "agree": "I agree to say “yes aunty, he’s with me” for {n}",
+  "agree": "I agree to repay {n} in this lifetime, or at least pretend to",
   "tape": "bro ✺ where are you ✺ treat when ✺ what’s the scene ✺ ",
   "end": "In 2027 you pay at least once. Manifesting.",
   "letter": "Bro, one serious minute, don’t make it weird.\n\nYou showed up this year, mostly late, but you showed up. Half my stupid stories have you in them and the other half I told you first.\n\nIn 2027 I hope things work out for you. And if they don’t, chai is on me."
  },
  "mother": {
   "done": [
-   "Asked “had your food?” 1,000+ times",
-   "Said “I’m not hungry” so we could eat more",
-   "Found things we swore were lost",
-   "Forwarded “good morning” with flowers",
-   "Said “I’m fine” while clearly tired"
+   "Calls 7 times, then asks why I sound busy",
+   "“Eat one more” is not a request, it’s law",
+   "Finds in 3 seconds what I “searched everywhere” for",
+   "Forwards every health tip on the internet"
   ],
   "bags": [
    "worrying when I don’t pick up in one ring",
@@ -201,18 +196,17 @@ const COPY={
    "She zoomed in and only checked on me.",
    "The ice cream box still has coriander in it."
   ],
-  "agree": "I agree to pick up {n}’s call before it cuts",
+  "agree": "I agree to say I ate, {n}, even when it was only chips",
   "tape": "eat something ✺ wear a sweater ✺ keep that phone ✺ ",
   "end": "In 2027 you rest first. We’ll manage. Mostly.",
   "letter": "Maa, I don’t say this properly, so I’m writing it.\n\nYou ask if I’ve eaten even when we’ve just fought. You remember everything for everyone and act like it’s nothing. It isn’t.\n\nIn 2027 eat hot food, sit down once in a while, and buy something only for yourself."
  },
  "father": {
   "done": [
-   "Asked “does money grow on trees?”",
-   "Switched off fans in empty rooms",
-   "Said “no need” to a gift, then used it daily",
-   "Dozed off, then said “I’m watching”",
-   "Took a longer route to avoid asking the way"
+   "Treats the AC remote as national property",
+   "“Money doesn’t grow on trees”, daily episode",
+   "Asleep on the sofa, still “watching that”",
+   "Zooms into photos and types with one finger"
   ],
   "bags": [
    "carrying every tension quietly",
@@ -239,18 +233,17 @@ const COPY={
    "Photo pose: attention. Always.",
    "He will see this and say “okay, good”."
   ],
-  "agree": "I agree to switch off the geyser when {n} asks the first time",
+  "agree": "I agree to switch off the fan before {n} files a case",
   "tape": "switch off the light ✺ when are you coming? ✺ need money? ✺ ",
   "end": "In 2027 you get that checkup done. No arguing.",
   "letter": "Papa, this is awkward for both of us, so I’ll be quick.\n\nYou rarely say much. But the lift to the station, the “do you have money?”, the waiting up: I got all of it.\n\nIn 2027 look after your health and spend something on yourself without checking the price twice."
  },
  "sister": {
   "done": [
-   "“Borrowed” things with no return date",
-   "Threatened “I’ll tell mummy”",
-   "Took 200 selfies in one lighting",
-   "Said “get out” and then “wait, listen”",
-   "Ate the last piece and looked shocked"
+   "Borrows my things with a lifetime validity",
+   "Screams first, explains never",
+   "Reports me to mummy with bonus details",
+   "Takes 90 minutes to look “effortless”"
   ],
   "bags": [
    "“did you take my charger?”",
@@ -277,18 +270,17 @@ const COPY={
    "She has already asked to delete it.",
    "Mummy’s favourite, allegedly."
   ],
-  "agree": "I agree to keep {n}’s secrets, until the next fight",
+  "agree": "I agree to return {n}’s stuff. Lol. Just kidding.",
   "tape": "mummyyy ✺ don’t touch my things ✺ listen na ✺ ",
   "end": "In 2027 you return one thing. Just one.",
   "letter": "Okay, don’t screenshot this.\n\nWe fight over chargers and the window seat, but you’re the only one who gets our family jokes without explanation.\n\nIn 2027 I hope you get what you’re working for. I’ll still annoy you, that’s free."
  },
  "brother": {
   "done": [
-   "Asked “who ate it?” with crumbs on his face",
-   "Fought for the remote, then used his phone",
-   "Answered “out” to “where are you going?”",
-   "Finished the data hotspot, no remorse",
-   "Said “not my job” from the sofa"
+   "“I didn’t touch it” while still holding it",
+   "Contributes to housework purely as a rumour",
+   "Charges a fee to bring one glass of water",
+   "Believes deodorant counts as a bath"
   ],
   "bags": [
    "“last game, promise”",
@@ -315,7 +307,7 @@ const COPY={
    "He took one photo of me. Eyes closed.",
    "Still owes me ₹50 from Rakhi."
   ],
-  "agree": "I agree to share the hotspot with {n}, under protest",
+  "agree": "I agree to fight {n} for the remote with full dignity: none",
   "tape": "get me water ✺ give the remote ✺ mummy’s calling ✺ ",
   "end": "In 2027 you get your own water. Big year.",
   "letter": "One serious minute, no making faces.\n\nYou irritate me daily and the house is weirdly quiet when you’re not doing it. I notice when you stick up for me and then pretend you didn’t.\n\nIn 2027 I hope you figure your things out. Ask me if you’re stuck."

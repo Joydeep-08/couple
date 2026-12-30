@@ -295,7 +295,7 @@ Happy Girlfriend's Day, my love. You're stuck with me forever now. 💕</textare
       <div class="phone-bg">
         <div class="phone-time">
           <div class="hh" id="notif-clock">9:41</div>
-          <div class="dd">New Year</div>
+          <div class="dd">Girlfriend's Day</div>
         </div>
 
         <div class="notif">
@@ -337,7 +337,7 @@ Happy Girlfriend's Day, my love. You're stuck with me forever now. 💕</textare
     <!-- ============ STEP 2 — ENVELOPE ============ -->
     <section id="step-envelope" style="display:none;flex:1;flex-direction:column;align-items:center;justify-content:center;padding:36px 26px;text-align:center">
       <button id="env-edit-btn" class="btn-ghost btn-sm" style="position:absolute;top:14px;left:14px;z-index:5" onclick="goBackTo('step-intake')">← Edit</button>
-      <div class="font-display fade-up" style="font-size:26px;font-weight:700;color:#3a0f1a;margin-bottom:26px" id="env-title">Happy New year</div>
+      <div class="font-display fade-up" style="font-size:26px;font-weight:700;color:#3a0f1a;margin-bottom:26px" id="env-title">Happy Girlfriend's Day</div>
 
       <div id="envelope" class="fade-up" onclick="openEnvelope()" style="cursor:pointer;width:230px;position:relative;perspective:600px">
         <div style="width:230px;height:150px;background:#fff6f0;border-radius:6px;position:relative;box-shadow:0 16px 30px -12px rgba(90,10,30,.35);overflow:hidden">
@@ -374,7 +374,7 @@ Happy Girlfriend's Day, my love. You're stuck with me forever now. 💕</textare
       <div class="font-display fade-up" style="font-size:14.5px;font-style:italic;color:#3a0f1a;margin-top:24px;max-width:260px;line-height:1.65">
         Every hug, every quiet moment, every little "us" — that's what this is for.
       </div>
-      <div class="font-script fade-up" style="font-size:15px;color:#b8718a;margin-top:6px">happy new year 💕</div>
+      <div class="font-script fade-up" style="font-size:15px;color:#b8718a;margin-top:6px">happy girlfriend's day 💕</div>
 
       <button class="btn fade-up" style="margin-top:28px" onclick="goTo('step-letter')">Open the letter →</button>
     </section>
@@ -643,7 +643,7 @@ function startPreview(){
   state.recipient = recipient; state.sender = sender; state.message = message;
 
   document.getElementById('notif-sender-name').textContent = sender;
-  document.getElementById('env-title').textContent = `Happy New Year `;
+  document.getElementById('env-title').textContent = `Happy Girlfriend's Day`;
   document.getElementById('env-photo').src = state.photos[0] || 'photo1.jpeg';
   document.getElementById('letter-name').textContent = recipient;
   document.getElementById('letter-sender').textContent = sender;
@@ -774,7 +774,7 @@ async function handlePayment(){
     key: RAZORPAY_KEY,
     amount: currentPrice * 100,
     currency: 'INR',
-    name: "newyear og Day Surprise",
+    name: "Girlfriend's Day Surprise",
     description: `Surprise for ${state.recipient}`,
     handler: function(response){
       // payment is confirmed — persist immediately, before any upload/DB call,
@@ -1293,14 +1293,16 @@ function renderViewer(recipient, sender, message, photos){
 /* ---------- QR for the paid link ---------- */
 (function(){
   const sec=document.getElementById('step-linkout'), cv=document.getElementById('qr-canvas'), box=document.getElementById('qr-box');
-  const INK='#7d1730', DEEP='#3a0f1a', PINK='#f6c9d6', PAPER='#fff8fa';
+  let INK,DEEP,PINK;const PAPER='#fff';
+  const v=(n,d)=>getComputedStyle(document.documentElement).getPropertyValue(n).trim()||d;
   function rr(c,x,y,w,h,r,fill){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();c.fillStyle=fill;c.fill();}
   function heart(c,x,y,s,fill){c.beginPath();c.moveTo(x,y+s*.42);c.bezierCurveTo(x-s*.75,y-s*.05,x-s*.4,y-s*.62,x,y-s*.2);c.bezierCurveTo(x+s*.4,y-s*.62,x+s*.75,y-s*.05,x,y+s*.42);c.fillStyle=fill;c.fill();}
   async function draw(link){
     try{await document.fonts.load('700 80px "Dancing Script"');}catch(e){}
+    INK=v('--blue','#7d1730');DEEP=v('--ink','#3a0f1a');PINK=v('--pink','#f6c9d6');
     const q=qrcode(0,'H');q.addData(link);q.make();
     const c=cv.getContext('2d'), n=q.getModuleCount();
-    rr(c,0,0,900,1100,60,INK);
+    rr(c,0,0,900,1100,60,DEEP);
     for(let y=45;y<1100;y+=105)for(let x=45+(y%2)*50;x<900;x+=110)heart(c,x,y,22,'rgba(255,255,255,.08)');
     rr(c,60,180,780,780,56,PAPER);
     c.textAlign='center';c.fillStyle=PINK;

@@ -78,6 +78,7 @@ txt("#step-gallery .font-script","2026, with you");
 txt("#step-gallery>div:nth-child(2)","pinned, before the year ends");
 q(".board-ribbon").innerHTML='new year, same us<span class="font-script" style="color:#fff">Happy 2027 ✨</span>';
 txt(".agree-terms span","Term: all of 2027");
+qa(".agree-terms span")[1].textContent="Refunds: lol no";
 txt("#envelope span","27");
 document.title="Happy New Year 2027 ✨";
 
