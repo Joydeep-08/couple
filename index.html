@@ -1816,7 +1816,7 @@ window.downloadCertificate=async()=>{
 };
 
 /* shared link: ?t=<id> */
-window.renderViewer=(receiver,sender,message,photos)=>{const p=PEOPLE[new URLSearchParams(location.search).get("r")];if(p){rel=p.label;applyPerson(rel)}oView(receiver,sender,message,photos);fill()};
+window.renderViewer=(receiver,sender,message,photos)=>{const p=PEOPLE[new URLSearchParams(location.search).get("r")]||(curKey?null:PEOPLE.gf); /* old ?id= links never saved who it was for */if(p){rel=p.label;applyPerson(rel)}oView(receiver,sender,message,photos);fill()};
 const id=new URLSearchParams(location.search).get("t");
 if(id){
  oGo("step-bootload");$("resume-banner").style.display="none";
