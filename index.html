@@ -1285,9 +1285,735 @@ function renderViewer(recipient, sender, message, photos){
 })();
 
 </script>
-<script src="people.js"></script>
-<script src="newyear.js"></script>
-<script src="polish.js"></script>
+<script>
+/* Photos: same for everyone: photo, p4, p5. gf+bf: p1-p3, p6 (bf) / p7 (gf).
+   Friends: f1-f4. Parents: fa1-fa4. Siblings: s1-s4. */
+const FRIEND={p1:"f1",p2:"f2",p3:"f3",p6:"f4"};
+const PARENT={p1:"fa1",p2:"fa2",p3:"fa3",p6:"fa4"};
+const SIBLING={p1:"s1",p2:"s2",p3:"s3",p6:"s4"};
+const PEOPLE={
+ gf:{label:"Girlfriend",icon:"💗",group:"Love",base:"Love",swap:{p6:"p7"}},
+ bf:{label:"Boyfriend",icon:"💙",group:"Love",base:"Love",male:true},
+ ffriend:{label:"Female friend",icon:"🌸",group:"Friends",base:"Bestie",swap:FRIEND},
+ mfriend:{label:"Male friend",icon:"😎",group:"Friends",base:"Bestie",swap:FRIEND,male:true},
+ mother:{label:"Mother",icon:"🌷",group:"Family",base:"Family",swap:PARENT},
+ father:{label:"Father",icon:"☕",group:"Family",base:"Family",swap:PARENT,male:true},
+ sister:{label:"Sister",icon:"🎀",group:"Family",base:"Family",swap:SIBLING},
+ brother:{label:"Brother",icon:"🎮",group:"Family",base:"Family",swap:SIBLING,male:true}
+};
+
+/* TEXT for each person: edit jokes here */
+const COPY={
+ "gf": {
+  "done": [
+   "Says “5 minutes” and means a full Netflix season",
+   "Is “not hungry”, then finishes my fries",
+   "“I’m not angry” has never once been true",
+   "Has 400 selfies and still nothing to post"
+  ],
+  "bags": [
+   "“I have nothing to wear”",
+   "replaying one text 37 times",
+   "“no no, you go, have fun”",
+   "crying, then saying it’s the AC"
+  ],
+  "mem": [
+   [
+    "Exhibit A",
+    "that smile. then asked for 20 retakes."
+   ],
+   [
+    "Exhibit B",
+    "acting innocent after starting the fight."
+   ],
+   [
+    "Exhibit C",
+    "my favourite notification, in person."
+   ]
+  ],
+  "after": [
+   "Photos clicked: 86. Approved by madam: 1.",
+   "“Don’t post this” has been noted.",
+   "“I look fat in this” has been rejected."
+  ],
+  "agree": "I agree to admit {n} was right, at least once before 2030",
+  "tape": "had food? ✺ text me when you reach ✺ miss you ✺ ",
+  "end": "In 2027: less “hmm”, more video calls, same us.",
+  "letter": "Okay, no jokes for one minute.\n\n2026 had bad network, silly fights and a lot of “nothing”. It also had you, so I’d call it a good year.\n\nYou’re the person I want to tell things to first, even the useless ones. In 2027 I want more of your long stories."
+ },
+ "bf": {
+  "done": [
+   "Says “on my way” while still in a towel",
+   "Replies “hmm” to a 14-line message, poetically",
+   "Loses every argument, then calls it a “draw”",
+   "Can find any game update, never the ketchup"
+  ],
+  "bags": [
+   "“just 5 minutes”",
+   "“my phone was on silent”",
+   "acting fine when clearly not fine",
+   "“you decide” then rejecting it"
+  ],
+  "mem": [
+   [
+    "Exhibit A",
+    "looking decent. rare footage."
+   ],
+   [
+    "Exhibit B",
+    "zero idea this photo was being taken."
+   ],
+   [
+    "Exhibit C",
+    "annoying. still my favourite."
+   ]
+  ],
+  "after": [
+   "Photos of me he took: blurry. All of them.",
+   "Expressions available: one.",
+   "He will say “nice” without looking."
+  ],
+  "agree": "I agree to actually listen to {n}, not just nod professionally",
+  "tape": "left or not? ✺ be honest ✺ reply na ✺ miss you ✺ ",
+  "end": "In 2027: faster replies, better photos of me, same us.",
+  "letter": "One serious minute, then you can go back to your game.\n\nYou act like nothing affects you, but I notice when you’re tired and still ask about my day. I notice the waiting, the drops home, the “text when you reach”.\n\nIn 2027 you can tell me the hard stuff too. I’m here."
+ },
+ "ffriend": {
+  "done": [
+   "“Ready in 2 mins” is her longest running fiction",
+   "Has nothing to wear, owns a small mall",
+   "Texted the ex “just to check something”",
+   "Saves my worst photos for emergencies"
+  ],
+  "bags": [
+   "“I’m on the way” (on the bed)",
+   "the situationship that never had a name",
+   "900 screenshots “for later”",
+   "saying sorry to people who bumped into her"
+  ],
+  "mem": [
+   [
+    "Exhibit A",
+    "candid. after only 30 attempts."
+   ],
+   [
+    "Exhibit B",
+    "this face means gossip is loading."
+   ],
+   [
+    "Exhibit C",
+    "my unpaid therapist, off duty."
+   ]
+  ],
+  "after": [
+   "The Goa plan is still in the group chat.",
+   "Group photo approval: pending since March.",
+   "She checked only herself in this one."
+  ],
+  "agree": "I agree to ignore {n}’s advice and then cry to {n} about it",
+  "tape": "listen na ✺ guess what? ✺ don’t tell anyone ✺ ",
+  "end": "In 2027 the Goa plan happens. Or at least the café one.",
+  "letter": "Listen, one serious minute.\n\nThis year you heard the same problem from me so many times and never once said “again?”. Okay, once. Fair.\n\nThank you for being the first person I screenshot things to. In 2027 I want good gossip and good things for you."
+ },
+ "mfriend": {
+  "done": [
+   "“Bro I’ll pay you back” since the Stone Age",
+   "Has a startup idea every week, zero by Monday",
+   "Calls it a “diet” between two biryanis",
+   "Says “trust me” right before the disaster"
+  ],
+  "bags": [
+   "“next month for sure, bro”",
+   "the Goa trip",
+   "checking the ex’s status “by mistake”",
+   "“all good” when it isn’t"
+  ],
+  "mem": [
+   [
+    "Exhibit A",
+    "looking responsible. completely fake."
+   ],
+   [
+    "Exhibit B",
+    "this was right before the bad idea."
+   ],
+   [
+    "Exhibit C",
+    "brother in name, headache in practice."
+   ]
+  ],
+  "after": [
+   "Money owed: he has “no memory of this”.",
+   "Who paid that day? Not him.",
+   "Goa: still loading."
+  ],
+  "agree": "I agree to repay {n} in this lifetime, or at least pretend to",
+  "tape": "bro ✺ where are you ✺ treat when ✺ what’s the scene ✺ ",
+  "end": "In 2027 you pay at least once. Manifesting.",
+  "letter": "Bro, one serious minute, don’t make it weird.\n\nYou showed up this year, mostly late, but you showed up. Half my stupid stories have you in them and the other half I told you first.\n\nIn 2027 I hope things work out for you. And if they don’t, chai is on me."
+ },
+ "mother": {
+  "done": [
+   "Calls 7 times, then asks why I sound busy",
+   "“Eat one more” is not a request, it’s law",
+   "Finds in 3 seconds what I “searched everywhere” for",
+   "Forwards every health tip on the internet"
+  ],
+  "bags": [
+   "worrying when I don’t pick up in one ring",
+   "saving the good cups for guests who never come",
+   "“don’t worry about me, you all eat”",
+   "doing everything alone, then saying nobody helps"
+  ],
+  "mem": [
+   [
+    "Exhibit A",
+    "the face that knows I haven’t eaten."
+   ],
+   [
+    "Exhibit B",
+    "photo taken after “not now, my hair is a mess”."
+   ],
+   [
+    "Exhibit C",
+    "the actual head of this house."
+   ]
+  ],
+  "after": [
+   "Number of boxes in the fridge: classified.",
+   "She zoomed in and only checked on me.",
+   "The ice cream box still has coriander in it."
+  ],
+  "agree": "I agree to say I ate, {n}, even when it was only chips",
+  "tape": "eat something ✺ wear a sweater ✺ keep that phone ✺ ",
+  "end": "In 2027 you rest first. We’ll manage. Mostly.",
+  "letter": "Maa, I don’t say this properly, so I’m writing it.\n\nYou ask if I’ve eaten even when we’ve just fought. You remember everything for everyone and act like it’s nothing. It isn’t.\n\nIn 2027 eat hot food, sit down once in a while, and buy something only for yourself."
+ },
+ "father": {
+  "done": [
+   "Treats the AC remote as national property",
+   "“Money doesn’t grow on trees”, daily episode",
+   "Asleep on the sofa, still “watching that”",
+   "Zooms into photos and types with one finger"
+  ],
+  "bags": [
+   "carrying every tension quietly",
+   "“this phone still works, why buy a new one”",
+   "skipping the doctor because “it’s nothing”",
+   "typing with one finger, in full anger"
+  ],
+  "mem": [
+   [
+    "Exhibit A",
+    "smiling. someone please frame this."
+   ],
+   [
+    "Exhibit B",
+    "standard passport-photo face, on holiday."
+   ],
+   [
+    "Exhibit C",
+    "the man who says nothing and does everything."
+   ]
+  ],
+  "after": [
+   "He asked how much this website cost.",
+   "Photo pose: attention. Always.",
+   "He will see this and say “okay, good”."
+  ],
+  "agree": "I agree to switch off the fan before {n} files a case",
+  "tape": "switch off the light ✺ when are you coming? ✺ need money? ✺ ",
+  "end": "In 2027 you get that checkup done. No arguing.",
+  "letter": "Papa, this is awkward for both of us, so I’ll be quick.\n\nYou rarely say much. But the lift to the station, the “do you have money?”, the waiting up: I got all of it.\n\nIn 2027 look after your health and spend something on yourself without checking the price twice."
+ },
+ "sister": {
+  "done": [
+   "Borrows my things with a lifetime validity",
+   "Screams first, explains never",
+   "Reports me to mummy with bonus details",
+   "Takes 90 minutes to look “effortless”"
+  ],
+  "bags": [
+   "“did you take my charger?”",
+   "keeping receipts of my mistakes from 2014",
+   "“I have nothing to wear”",
+   "acting like she doesn’t care (she does)"
+  ],
+  "mem": [
+   [
+    "Exhibit A",
+    "angelic. do not be fooled."
+   ],
+   [
+    "Exhibit B",
+    "plotting something. look at the eyes."
+   ],
+   [
+    "Exhibit C",
+    "built-in best friend, factory defects included."
+   ]
+  ],
+  "after": [
+   "This top was not hers.",
+   "She has already asked to delete it.",
+   "Mummy’s favourite, allegedly."
+  ],
+  "agree": "I agree to return {n}’s stuff. Lol. Just kidding.",
+  "tape": "mummyyy ✺ don’t touch my things ✺ listen na ✺ ",
+  "end": "In 2027 you return one thing. Just one.",
+  "letter": "Okay, don’t screenshot this.\n\nWe fight over chargers and the window seat, but you’re the only one who gets our family jokes without explanation.\n\nIn 2027 I hope you get what you’re working for. I’ll still annoy you, that’s free."
+ },
+ "brother": {
+  "done": [
+   "“I didn’t touch it” while still holding it",
+   "Contributes to housework purely as a rumour",
+   "Charges a fee to bring one glass of water",
+   "Believes deodorant counts as a bath"
+  ],
+  "bags": [
+   "“last game, promise”",
+   "sleeping at 4, waking at “afternoon”",
+   "the pile of clothes on the chair",
+   "“how would I know” as a personality"
+  ],
+  "mem": [
+   [
+    "Exhibit A",
+    "bathed and dressed. must be a wedding."
+   ],
+   [
+    "Exhibit B",
+    "thinks he looks like a hero."
+   ],
+   [
+    "Exhibit C",
+    "menace since birth. ours though."
+   ]
+  ],
+  "after": [
+   "Room cleanliness: not photographed for safety.",
+   "He took one photo of me. Eyes closed.",
+   "Still owes me ₹50 from Rakhi."
+  ],
+  "agree": "I agree to fight {n} for the remote with full dignity: none",
+  "tape": "get me water ✺ give the remote ✺ mummy’s calling ✺ ",
+  "end": "In 2027 you get your own water. Big year.",
+  "letter": "One serious minute, no making faces.\n\nYou irritate me daily and the house is weirdly quiet when you’re not doing it. I notice when you stick up for me and then pretend you didn’t.\n\nIn 2027 I hope you figure your things out. Ask me if you’re stuck."
+ }
+};
+for(const k in COPY)Object.assign(PEOPLE[k],COPY[k]);
+
+/* COLOURS: lavender by default, mint for male */
+document.head.insertAdjacentHTML("beforeend",`<style>
+:root{--ink:#352c52;--blue:#6f55b5;--pink:#ddd2f6;--lemon:#cdbdf1;--mint:#e8e0fa;--lilac:#f1edfa;--grid:#9580cc33}
+:root[data-theme=mint]{--ink:#233a40;--blue:#3f7d6c;--pink:#c9e5da;--lemon:#add8c7;--mint:#dff1e9;--lilac:#edf6f2;--grid:#56908026}
+body{background-image:linear-gradient(var(--grid) 1px,transparent 1px)}
+body:before{background-image:linear-gradient(90deg,var(--grid) 1px,transparent 1px)}
+.box,#ddlist{border:1.5px solid color-mix(in srgb,var(--blue) 30%,white);box-shadow:0 16px 40px color-mix(in srgb,var(--ink) 12%,transparent)}
+input,textarea{border:1.5px solid color-mix(in srgb,var(--blue) 35%,white)}
+button{border-width:1.5px;box-shadow:3px 3px 0 var(--ink)}
+.pic{border:2px dashed var(--blue)}
+.tapes{border-block-width:1.5px}
+#letter{background:repeating-linear-gradient(#fff 0 33px,var(--grid) 33px 35px)}
+body,body:before{background-size:40px 40px}
+</style>`);
+
+let CUR={}, curKey="";
+/* rel is saved as the label. Old links saved Bestie / Love / Family */
+function keyOf(rel){return Object.keys(PEOPLE).find(k=>PEOPLE[k].label===rel)||""}
+function setPic(img,name,done){
+ img.dataset.pic=name;
+ const file=PEOPLE[curKey]?.swap?.[name]||name;
+ const tries=["jpeg","jpg","png"].map(x=>`${file}.${x}`).concat(name+".jpeg");
+ let i=0;img.onload=done||null;img.onerror=()=>{if(++i<tries.length)img.src=tries[i];else if(done)done()};img.src=tries[0];
+}
+function applyPerson(rel){
+ curKey=keyOf(rel);
+ CUR=PEOPLE[curKey]||{base:["Love","Family"].includes(rel)?rel:"Bestie"};
+ document.documentElement.dataset.theme=CUR.male?"mint":"";
+ document.querySelectorAll("img[data-pic]").forEach(m=>setPic(m,m.dataset.pic));
+}
+</script>
+<script>
+/* New Year 2027, universal. Load after the page script, after people.js */
+(()=>{
+const $=id=>document.getElementById(id), q=s=>document.querySelector(s), qa=s=>[...document.querySelectorAll(s)];
+const txt=(s,t)=>{const e=q(s);if(e)e.textContent=t};
+let rel="", lastDefault=$("in-message").value;
+
+document.head.insertAdjacentHTML("beforeend",`<style>
+body{background:#f6c9d6}
+.btn,.btn-ghost{box-shadow:none}
+#fw{position:fixed;inset:0;pointer-events:none;z-index:20}
+#cd{position:fixed;inset:0;z-index:19;display:grid;place-items:center;background:#7d1730;color:#fff;font:700 min(45vw,240px) 'Playfair Display',serif}
+#cd span{animation:slam .7s cubic-bezier(.2,1.4,.4,1)}
+@keyframes slam{from{scale:2.6;opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>`);
+
+/* fireworks */
+const cv=document.createElement("canvas");cv.id="fw";document.body.append(cv);
+const g=cv.getContext("2d");let dots=[],running=false;
+function burst(x,y){
+ if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+ cv.width=innerWidth;cv.height=innerHeight;
+ const c=["#7d1730","#b83b5e","#e28aa3","#c9a227","#fff"][Math.random()*5|0];
+ for(let i=0;i<60;i++){const a=i/60*6.283,s=1+Math.random()*4;dots.push({x,y,c,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1})}
+ if(!running){running=true;draw()}
+}
+function draw(){
+ g.clearRect(0,0,cv.width,cv.height);
+ dots=dots.filter(d=>d.l>0);
+ for(const d of dots){d.x+=d.vx;d.y+=d.vy;d.vy+=.04;d.vx*=.98;d.l-=.013;g.globalAlpha=Math.max(d.l,0);g.fillStyle=d.c;g.beginPath();g.arc(d.x,d.y,2.6,0,7);g.fill()}
+ if(dots.length)requestAnimationFrame(draw);else running=false;
+}
+const show=n=>{for(let i=0;i<n;i++)setTimeout(()=>burst(innerWidth*(.15+Math.random()*.7),innerHeight*(.12+Math.random()*.4)),i*260)};
+
+/* pictures: names from people.js, resolved per relation */
+function put(img,url,name){
+ if(url){img.onerror=null;delete img.dataset.pic;img.src=url}else setPic(img,name);
+}
+const statics=qa(".board-photo.side img");
+function staticPics(){put($("letter-photo"),"","p2");put(statics[0],"","p4");put(statics[1],"","p5")}
+window.populateBoard=photos=>[0,1,2].forEach(i=>put($("board-photo-"+i),photos[i],"p"+(i+1)));
+
+/* words */
+const CAPS={Love:["My favourite person","My happiness","You + me","For my love","Us in 2027"],
+ Bestie:["Certified menace","My person","No context","The duo","Us in 2027"],
+ Family:["Home","My safe place","Our people","Always","Us in 2027"]};
+const LINE=()=>CUR.end||"In 2027: same us, better days.";
+function words(){
+ const done=CUR.done||[], caps=CAPS[CUR.base]||CAPS.Love;
+ qa(".agree-item:not(.agree-final-row)>div:last-child").forEach((e,i)=>e.textContent=done[i]||"Survived 2026");
+ txt(".agree-final-row b",(CUR.agree||"I agree to one more year with {n}").replace("{n}",state.sender||"me"));
+ qa(".board-caption").forEach((e,i)=>e.textContent=caps[i]);
+ qa(".board-note").forEach((n,i)=>{
+  n.querySelector("h4").textContent=i?"Also noted":"Leaving in 2026";
+  n.querySelector("ul").replaceChildren(...((i?CUR.after:CUR.bags)||[]).map(t=>Object.assign(document.createElement("li"),{textContent:t})));
+ });
+ txt(".board-quote",LINE());
+ txt("#step-gif .font-display",LINE());
+}
+function fill(){
+ words();staticPics();
+ put($("env-photo"),state.photos[0],"photo");
+ populateBoard(state.photos);
+ txt("#env-title","Happy New Year 2027");
+ txt("#agree-recipient-name",state.recipient);
+}
+
+/* fixed labels */
+txt(".phone-time .dd","31 December");
+txt("#step-intake .font-display","Make their New Year");
+txt("#step-payment p","Unlock the link to send it to them.");
+txt("#step-linkout p","Copy this link and send it to them.");
+txt("#step-gif .font-script","welcome to 2027");
+txt("#step-gif p","a little something, just for you");
+qa("#step-gif .font-script")[1].textContent="happy new year ✨";
+txt("#step-agreement .font-display","2027 Renewal Agreement");
+txt("#step-gallery .font-script","2026, with you");
+txt("#step-gallery>div:nth-child(2)","pinned, before the year ends");
+q(".board-ribbon").innerHTML='new year, same us<span class="font-script" style="color:#fff">Happy 2027 ✨</span>';
+txt(".agree-terms span","Term: all of 2027");
+qa(".agree-terms span")[1].textContent="Refunds: lol no";
+txt("#envelope span","27");
+document.title="Happy New Year 2027 ✨";
+
+/* relation picker */
+const sel=document.createElement("select");sel.className="inp";sel.setAttribute("aria-label","They are my");
+sel.add(new Option("They are my…",""));
+let group;
+Object.entries(PEOPLE).forEach(([k,p])=>{
+ if(!group||group.label!==p.group){group=document.createElement("optgroup");group.label=p.group;sel.append(group)}
+ group.append(new Option(p.icon+" "+p.label,p.label));
+});
+$("in-recipient").before(sel);
+$("in-recipient").placeholder="Their name";
+const msg=$("in-message");
+msg.value=lastDefault="Before 2027 starts, I want you to know that 2026 was better with you in it.\n\nHere's to another year of us.";
+sel.onchange=()=>{rel=sel.value;applyPerson(rel);words();staticPics();
+ if(msg.value===lastDefault&&CUR.letter)msg.value=lastDefault=CUR.letter};
+staticPics();words();
+
+/* flow */
+const oPreview=window.startPreview,oGo=window.goTo,oView=window.renderViewer,oSave=window.saveOrderLocal;
+window.startPreview=()=>{
+ const err=$("intake-err");
+ if(!rel){err.textContent="Pick who it’s for.";err.style.display="block";return}
+ err.textContent="Add both names and a message first.";
+ oPreview();
+ if(err.style.display==="none")fill();
+};
+window.goTo=id=>{oGo(id);const n={"step-gif":4,"step-gallery":2,"step-linkout":5}[id];if(n)show(n)};
+window.openNotification=()=>{
+ const o=document.createElement("div");o.id="cd";document.body.append(o);
+ let n=3;(function tick(){
+  if(!n){o.remove();goTo("step-envelope");show(5);return}
+  o.innerHTML=`<span>${n--}</span>`;setTimeout(tick,750)})();
+};
+
+/* coupons, checkout name */
+Object.keys(COUPONS).forEach(k=>delete COUPONS[k]);
+Object.assign(COUPONS,{NAHH:0,NAHH1:1,LOVE:79});
+const RZ=window.Razorpay;
+const brand=o=>new RZ({...o,name:"New Year 2027 Surprise",theme:{color:"#b83b5e"}});
+if(RZ)window.Razorpay=brand;
+
+/* save to the newyear table */
+window.saveOrderLocal=o=>{o.rel=o.rel||rel;oSave(o)};
+let busy=false;
+window.finalizeSurprise=async order=>{
+ if(busy)return;busy=true;
+ order.id=order.id||crypto.randomUUID();saveOrderLocal(order);
+ $("pay-btn").disabled=true;$("pay-fail").style.display="none";$("pay-loading").style.display="flex";
+ const dup=e=>e&&!/duplicate|already exists/i.test(e.message);
+ try{
+  const urls=[];
+  for(let i=0;i<3;i++){
+   if(!order.photos[i]){urls.push("");continue}
+   setLoadingText(`Uploading photo ${i+1} of 3…`);
+   const path=`photos/ny-${order.id}/${i}.jpg`,box=sb.storage.from("photos");
+   await withRetry(async()=>{const{error}=await box.upload(path,dataUrlToBlob(order.photos[i]),{contentType:"image/jpeg"});if(dup(error))throw error});
+   urls.push(box.getPublicUrl(path).data.publicUrl);
+  }
+  setLoadingText("Saving your surprise…");
+  await withRetry(async()=>{const{error}=await sb.from("newyear").insert({id:order.id,sender:order.sender,receiver:order.recipient,rel:order.rel,message:order.message,photos:urls,payment_id:order.paymentId});if(dup(error))throw error});
+  rel=order.rel;applyPerson(rel);
+  Object.assign(state,{sender:order.sender,recipient:order.recipient,message:order.message,photos:urls});
+  $("notif-sender-name").textContent=order.sender;$("letter-name").textContent=order.recipient;$("letter-sender").textContent=order.sender;
+  fill();
+  $("out-link").value=`${location.origin}${location.pathname}?t=${order.id}&r=${keyOf(order.rel)}`;
+  clearOrderLocal();$("resume-banner").style.display="none";goTo("step-linkout");
+ }catch(e){console.error(e);$("pay-fail").style.display="block"}
+ finally{busy=false;$("pay-btn").disabled=false;$("pay-loading").style.display="none"}
+};
+
+/* certificate: your original design, words and photo swapped per person */
+const oCert=window.downloadCertificate,oWrap=window.wrapCanvasText;
+window.wrapCanvasText=(ctx,t,...r)=>{
+ const d=CUR.done||[];
+ if(t.startsWith("Certificate of"))t="Certificate of Renewal for 2027";
+ else if(t.startsWith("has been unanimously"))t="has been unanimously renewed for 2027. No vacancy, no replacement, no competition.";
+ else if(t.startsWith("Mandatory"))t=d.slice(0,2).join(". ")+".";
+ else if(t.startsWith("Full veto"))t=d.slice(2,4).join(". ")+".";
+ else if(t.startsWith("Effective"))t=LINE();
+ return oWrap(ctx,t,...r);
+};
+const PDF=window.jspdf&&window.jspdf.jsPDF;
+window.downloadCertificate=async()=>{
+ if(!PDF)return oCert();
+ const m=new Image();await new Promise(r=>setPic(m,"p6",r));
+ const lib=window.jspdf;
+ window.jspdf={jsPDF:function(o){
+  const doc=new PDF(o),save=doc.save.bind(doc);
+  doc.save=()=>{
+   if(m.naturalWidth){const k=200/Math.max(m.naturalWidth,m.naturalHeight),w=m.naturalWidth*k,h=m.naturalHeight*k;doc.addImage(m,"JPEG",500-w/2,900-h/2,w,h)}
+   save("certificate-2027.pdf");
+  };
+  return doc;
+ }};
+ try{await oCert()}finally{window.jspdf=lib}
+};
+
+/* shared link: ?t=<id> */
+window.renderViewer=(receiver,sender,message,photos)=>{const p=PEOPLE[new URLSearchParams(location.search).get("r")];if(p){rel=p.label;applyPerson(rel)}oView(receiver,sender,message,photos);fill()};
+const id=new URLSearchParams(location.search).get("t");
+if(id){
+ oGo("step-bootload");$("resume-banner").style.display="none";
+ sb.rpc("get_newyear",{p_id:id}).then(({data,error})=>{
+  const d=Array.isArray(data)?data[0]:data;
+  if(error||!d)throw error||new Error("not found");
+  rel=d.rel;applyPerson(rel);renderViewer(d.receiver,d.sender,d.message,d.photos);
+ }).catch(()=>{$("bootload-spinner").style.display="none";$("bootload-text").textContent="This link didn’t load. Check your internet and try again.";$("bootload-retry").style.display="inline-block"});
+}
+})();
+</script>
+<script>
+/* polish.js: load LAST, after people.js and newyear.js */
+(()=>{
+const $=id=>document.getElementById(id);
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+
+document.head.insertAdjacentHTML("beforeend",`
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ---- picker ---- */
+.who{position:relative}
+.who-btn{width:100%;display:flex;align-items:center;gap:12px;padding:12px 14px;border:2px solid #b83b5e;border-radius:16px;background:linear-gradient(135deg,#fff,#ffe6ee);cursor:pointer;text-align:left;font-family:'Inter',sans-serif;color:#3a0f1a;box-shadow:0 8px 20px -10px #b83b5e99}
+.who-btn.empty{animation:whoGlow 1.8s ease-in-out infinite}
+@keyframes whoGlow{50%{box-shadow:0 0 0 6px #b83b5e26}}
+.who-ico{width:42px;height:42px;border-radius:50%;background:#b83b5e;display:grid;place-items:center;font-size:21px;flex-shrink:0}
+.who-main{flex:1;font-size:15px;font-weight:600}
+.who-main small{display:block;font-size:11.5px;font-weight:400;color:#8a4a5c;margin-top:2px}
+.who-arrow{width:9px;height:9px;border:solid #b83b5e;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin-right:4px;transition:transform .2s}
+.who.open .who-arrow{transform:rotate(225deg)}
+.who-panel{display:none;position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:15;background:#fffaf5;border:1.5px solid #ecc3cf;border-radius:18px;padding:6px 12px 12px;box-shadow:0 24px 44px -14px #5a0a1e73}
+.who.open .who-panel{display:block}
+.who-group{font:700 19px 'Caveat',cursive;color:#b83b5e;margin:8px 2px 5px}
+.who-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.who-opt{display:flex;align-items:center;gap:8px;padding:10px;border:1.5px solid #f3d3da;border-radius:12px;background:#fff;cursor:pointer;font:500 13px 'Inter',sans-serif;color:#3a0f1a;text-align:left}
+.who-opt span:first-child{font-size:20px}
+.who-opt:hover,.who-opt[aria-pressed="true"]{border-color:#b83b5e;background:#ffe6ee}
+
+/* ---- envelope ---- */
+#env-photo{opacity:.5!important}
+#env-photo+div{background:linear-gradient(160deg,#fff6f055,#fff6f011)!important}
+#env-flap{border-top-color:#fbdfe6a6!important}
+
+/* ---- letter ---- */
+#frame.on-letter .corner-deco,#frame.on-intake .corner-deco{display:none}
+#step-letter{background:#f9dfe6;padding:22px 14px 18px}
+#step-letter>div{flex-direction:column!important}
+#step-letter>div>div:first-child{width:auto!important;align-self:center;background:#fff;padding:9px 9px 30px;transform:rotate(-2.5deg);box-shadow:0 14px 26px -12px #5a0a1e66;z-index:2;overflow:visible!important}
+#step-letter>div>div:first-child:before{content:"";position:absolute;width:74px;height:22px;top:-11px;left:50%;transform:translateX(-50%) rotate(3deg);background:#e28aa399}
+#letter-photo{display:block;width:auto!important;height:auto!important;max-width:220px;max-height:230px;object-fit:contain!important}
+#step-letter>div>div:last-child{width:100%!important;margin-top:-14px;padding:40px 24px 20px!important;background:#fffdf7;border-radius:6px;box-shadow:0 18px 32px -18px #5a0a1e73}
+#step-letter>div>div:last-child>.font-display:first-of-type,#step-letter>div>div:last-child .font-display{font-family:'Caveat',cursive!important;font-style:normal!important}
+#letter-name,#step-letter .font-display:has(#letter-name){font-size:34px!important;font-weight:700}
+#step-letter .font-display:has(#letter-sender){font-size:28px!important;transform:rotate(-3deg);transition:opacity .8s}
+#step-letter.writing .font-display:has(#letter-sender){opacity:0}
+#letter-body{font-family:'Caveat',cursive!important;font-size:23px!important;font-weight:500;line-height:32px!important;color:#31244d!important;border-left:0!important;padding:0!important;overflow:visible!important;min-height:192px;cursor:pointer;position:relative;background:repeating-linear-gradient(transparent 0 31px,#efd3dc 31px 32px)!important}
+#letter-cursor{display:none!important}
+.ink{opacity:0;filter:blur(2px);transition:opacity .22s,filter .3s}
+.ink.on{opacity:1;filter:none}
+#pen{position:absolute;width:26px;height:26px;pointer-events:none;transition:left .07s linear,top .12s;display:none}
+@media(max-width:380px){#letter-body{font-size:21px!important}}
+.who-btn{padding:14px 18px;border:1px solid #d99aad;border-radius:12px;background:#fffdfb;box-shadow:none}
+.who-btn.empty{animation:whoGlow 2.2s ease-in-out infinite}
+.who-main{font:italic 600 18px 'Playfair Display',serif}
+.who-main small{font:400 11.5px 'Inter',sans-serif}
+.who-panel{border:1px solid #ecc3cf;border-radius:12px;padding:8px 16px 16px;box-shadow:0 18px 36px -18px #5a0a1e66}
+.who-group{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:600;margin:10px 0 7px}
+.who-group:after{content:"";flex:1;height:1px;background:#f3d3da}
+.who-opt{display:block;text-align:center;padding:11px 8px;border:1px solid #f0cdd6;border-radius:8px;background:transparent;box-shadow:none;font:600 14px 'Playfair Display',serif}
+.who-opt:hover{background:#fdeef0;border-color:#d99aad}
+.who-opt[aria-pressed="true"]{background:#7d1730;border-color:#7d1730;color:#fff}
+
+/* ---- paper tape labels ---- */
+.tag{position:absolute;padding:3px 14px 5px;font:600 17px/1.1 'Caveat',cursive;color:#5a2a3a;background:#ead7b7d9;white-space:nowrap;pointer-events:none;
+ clip-path:polygon(0 8%,5% 0,95% 6%,100% 0,97% 50%,100% 94%,94% 100%,6% 93%,0 100%,3% 50%)}
+.tag-top{top:42px;right:8px;transform:rotate(5deg)}
+.tag-sign{align-self:flex-start;position:relative;margin:4px 0 -28px;background:#d5ded0;transform:rotate(-3deg)}
+#step-letter>div>div:first-child{padding-bottom:38px}
+#step-letter>div>div:first-child:after{content:attr(data-cap);position:absolute;left:0;right:0;bottom:8px;text-align:center;font:600 20px 'Caveat',cursive;color:#7d1730}
+#letter-name{overflow-wrap:anywhere}
+</style>`);
+
+/* ---------- custom dropdown (drives your hidden <select>) ---------- */
+const sel=document.querySelector('select[aria-label="They are my"]');
+if(sel){
+ sel.style.display="none";
+ const who=el("div","who"),btn=el("button","who-btn empty"),panel=el("div","who-panel");
+ btn.type="button";btn.setAttribute("aria-expanded","false");
+ const main=el("span","who-main","Who is this for?"),sub=el("small","","Tap to choose. The whole surprise changes.");
+ main.append(sub);btn.append(main,el("span","who-arrow"));
+ const toggle=open=>{who.classList.toggle("open",open);btn.setAttribute("aria-expanded",open)};
+ let group,grid;
+ Object.values(PEOPLE).forEach(p=>{
+  if(group!==p.group){group=p.group;grid=el("div","who-grid");panel.append(el("div","who-group",group),grid)}
+  const o=el("button","who-opt");o.type="button";o.setAttribute("aria-pressed","false");
+  o.textContent=p.label;
+  o.onclick=()=>{
+   sel.value=p.label;sel.onchange();
+   panel.querySelectorAll(".who-opt").forEach(x=>x.setAttribute("aria-pressed",x===o));
+   main.firstChild.textContent=p.label;sub.textContent="Tap to change";
+   btn.classList.remove("empty");$("intake-err").style.display="none";toggle(false);btn.focus();
+  };
+  grid.append(o);
+ });
+ btn.onclick=()=>toggle(!who.classList.contains("open"));
+ document.addEventListener("click",e=>{if(!who.contains(e.target))toggle(false)});
+ who.addEventListener("keydown",e=>{if(e.key==="Escape"){toggle(false);btn.focus()}});
+ who.append(btn,panel);sel.before(who);
+}
+
+/* ---------- no emojis on the page (the sender's own text is left alone) ---------- */
+const emoji=/[\u{1F000}-\u{1FAFF}\u2728\u2764\uFE0F]/gu;
+const walk=document.createTreeWalker($("frame"),NodeFilter.SHOW_TEXT);
+for(let n;(n=walk.nextNode());){
+ if(!n.parentElement.closest("textarea,script,#letter-body"))n.nodeValue=n.nodeValue.replace(emoji,"");
+}
+document.title=document.title.replace(emoji,"").trim();
+
+/* ---------- letter labels ---------- */
+const paper=document.querySelector("#step-letter>div>div:last-child");
+const topTag=paper.firstElementChild;
+topTag.removeAttribute("style");topTag.className="tag tag-top";topTag.textContent="read slowly";
+$("letter-sender").parentElement.after(el("span","tag tag-sign","saved for 2027"));
+const photoCard=document.querySelector("#step-letter>div>div:first-child");
+
+/* ---------- handwriting ---------- */
+let run=0;
+window.typewriterLetter=text=>{
+ const id=++run,body=$("letter-body"),out=$("letter-body-text"),page=$("step-letter");
+ let pen=$("pen");
+ if(!pen){
+  body.insertAdjacentHTML("beforeend",`<svg id="pen" viewBox="0 0 24 24"><path d="M2 22l3-8L17 2l5 5L10 19z" fill="#b83b5e"/><path d="M2 22l3-8 5 5z" fill="#c9a227"/></svg>`);
+  pen=$("pen");
+ }
+ out.textContent="";page.classList.add("writing");
+ const chars=[];
+ /* lay out every word first so lines never jump while writing */
+ (text||"").split(/(\s+)/).forEach(part=>{
+  if(!part.trim()){out.append(part);return}
+  const word=el("span");word.style.display="inline-block";word.style.maxWidth="100%";
+  const seg=window.Intl&&Intl.Segmenter?[...new Intl.Segmenter().segment(part)].map(s=>s.segment):Array.from(part);
+  seg.forEach(c=>{const s=el("span","ink",c);word.append(s);chars.push(s)});
+  out.append(word);
+ });
+ const finish=()=>{chars.forEach(c=>c.classList.add("on"));pen.style.display="none";page.classList.remove("writing")};
+ body.onclick=()=>{run++;finish()};
+ if(matchMedia("(prefers-reduced-motion:reduce)").matches)return finish();
+ let i=0;
+ (function write(){
+  if(id!==run)return;
+  const c=chars[i++];
+  if(!c)return finish();
+  c.classList.add("on");
+  const a=c.getBoundingClientRect(),b=body.getBoundingClientRect();
+  pen.style.display="block";pen.style.left=a.right-b.left-2+"px";pen.style.top=a.top-b.top-12+"px";
+  if(a.bottom>innerHeight-20)scrollBy({top:64,behavior:"smooth"});
+  const t=c.textContent;
+  setTimeout(write,/[.!?]/.test(t)?340:/[,;:]/.test(t)?180:28+Math.random()*30);
+ })();
+};
+
+/* ---------- music: song.mp3 for gf/bf, song1.mp3 for everyone else ---------- */
+const music=new Audio();music.loop=true;
+const openNotif=window.openNotification;
+window.openNotification=()=>{
+ const file=["gf","bf"].includes(curKey)?"song.mp3":"song1.mp3";
+ if(music.getAttribute("src")!==file)music.src=file;
+ music.currentTime=0;
+ music.play().catch(e=>console.warn("Music blocked or missing:",file,e));
+ openNotif();
+};
+
+/* ---------- welcome GIF: default for gf/bf, other one for friends and family ---------- */
+const gif=document.querySelector("#step-gif img"),loveGif=gif.src;
+const otherGif="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExejlpOHI0YzJ0MWt1enNpMDJ3emQwanhtcnA3MmhybmtmZnU1NXN6ZCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/TjSPQgowhhJdHgvnwA/giphy.gif";
+
+/* ---------- per-step fixes ---------- */
+const go=window.goTo;
+window.goTo=id=>{
+ if(id==="step-intake")music.pause();
+ if(id==="step-gif"){
+  const love=["gf","bf"].includes(curKey);
+  gif.src=love?loveGif:otherGif;
+  gif.alt=love?"a warm hug":"a happy greeting";
+ }
+ if(id==="step-envelope"){
+  setPic($("env-photo"),"p5");
+  $("env-title").textContent="Happy New Year 2027";
+ }
+ $("frame").classList.toggle("on-letter",id==="step-letter");
+ $("frame").classList.toggle("on-intake",id==="step-intake");
+ if(id==="step-letter")photoCard.dataset.cap={gf:"my favourite face",bf:"my favourite human",ffriend:"partner in gossip",mfriend:"certified menace",mother:"home",father:"my quiet hero",sister:"built-in best friend",brother:"resident troublemaker"}[curKey]||"us";
+ go(id);
+};
+if($("step-intake").style.display!=="none")$("frame").classList.add("on-intake");
+})();
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
 /* ---------- QR for the paid link ---------- */
